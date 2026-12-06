@@ -1,0 +1,15 @@
+digraph TSC {
+ graph [rankdir=LR,bgcolor="white",pad=.22,nodesep=.38,ranksep=.65,label="BLACKWOOD TSC  ·  local component flow",labelloc=t,fontname="Sans"];
+ node [shape=box,style="rounded,filled",fillcolor="#e8f0f3",color="#385463",fontname="Sans",margin=".16,.10"];
+ edge [color="#496675"];
+ browser [label="Browser portal"];
+ server [label="FastAPI application\nbackground jobs"];
+ vector [label="PDF2CNC\ngeometry and simulation"];
+ lab [label="Firmware + reverse lab\nread-only inspection"];
+ rag [label="Knowledge search\nSQLite FTS5"];
+ model [label="Optional local inference\nllama.cpp / GGUF"];
+ sensor [label="SDR + storage\nfile-based analysis"];
+ browser -> server;
+ server -> {vector lab rag sensor};
+ rag -> model;
+}
